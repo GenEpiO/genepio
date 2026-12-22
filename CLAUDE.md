@@ -99,3 +99,13 @@ Default: `ROBOT_JAVA_ARGS=-Xmx2048m`. For large imports or full builds:
 ```bash
 sh run.sh make ROBOT_ENV='ROBOT_JAVA_ARGS=-Xmx6G'
 ```
+
+## Decision Log
+
+Structural decisions about this repo are recorded in `docs/restructure/decisions.tsv`.
+
+Use the `decision-log` skill (`.claude/skills/decision-log/SKILL.md`) to log decisions before making structural changes to templates, components, imports, or the build pipeline. Validate the log at any time with:
+
+```bash
+python .claude/skills/decision-log/scripts/check_decision_log.py docs/restructure/decisions.tsv
+```

@@ -52,4 +52,6 @@ Checklists for each work stream. See `plan.md` for context on each item. Log dec
 - [ ] Schedule team review session after Work Streams 1–4 are merged
 - [ ] Decide: which components (if any) should be absorbed back into `genepio-edit.ofn`
 - [ ] Decide: which main-file terms (if any) should be extracted into templates or components
+- [ ] Decide the role of each documentation channel together (D008): the ODK GitHub Pages site (keep, expand, or retire), the GitHub wiki, genepio.org, and the lab patterns/manual. See `plan.md` Work Stream 5 for the site's context
+- [ ] Decide whether to adopt a formal AI-use policy (one-page policy, trailer choice, recording checks performed). See `plan.md` Work Stream 5
 - [ ] Log outcomes in `decisions.tsv`

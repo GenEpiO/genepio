@@ -109,3 +109,9 @@ Use the `decision-log` skill (`.claude/skills/decision-log/SKILL.md`) to log dec
 ```bash
 python .claude/skills/decision-log/scripts/check_decision_log.py docs/restructure/decisions.tsv
 ```
+
+## Evidence Snapshots
+
+Before-and-after records of bugs, edge cases, and QC guardrails found during development are captured with the `evidence-snapshots` skill (`.claude/skills/evidence-snapshots/SKILL.md`). On first use the skill asks where the `evidence-snapshots/` folder should live and records that convention in the folder's `README.md`; follow that README afterwards.
+
+Offer to capture a snapshot when wrapping up a session or branch that found or fixed a non-trivial bug, edge case, or validation gap. Snapshots can later be rolled up into stakeholder reports, tool adoption rationales, or training exercises.

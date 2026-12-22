@@ -71,8 +71,8 @@ robot convert -i genepio-merged.owl -o genepio.json
 
 ### Documentation folders
 
-- `docs/` — ODK-generated MkDocs source for the GitHub Pages site (`mkdocs.yaml`, `.github/workflows/docs.yml`). **Every file here is published**, so never put internal notes in it.
-- `dev/` — Internal project documents (restructuring plan, to-do list and decision log, superpowers specs and plans, `HANDOFF.md`, Evidence Snapshots). Committed, not published. See `dev/README.md`.
+- `docs/` — ODK-generated MkDocs source for the GitHub Pages site (`mkdocs.yaml`, `.github/workflows/docs.yml`). **Every file here becomes a page of the user documentation site**, so never put internal working notes in it.
+- `dev/` — Internal project documents (restructuring plan, to-do list and decision log, superpowers specs and plans, `HANDOFF.md`, Evidence Snapshots). Committed and visible on GitHub (the repository is public), but kept apart from user documentation and not built into the site. See `dev/README.md`.
 
 ### Generated / do not edit
 
@@ -114,7 +114,8 @@ Adopted from [agentic-dev-kit](https://github.com/cmrn-rhi/agentic-dev-kit) (ins
 - **Design docs & plans:** `dev/superpowers/specs/` and `dev/superpowers/plans/`, using superpowers' dated file names.
 - **Session commands:** Start sessions in Plan mode with `/warm-up`; end or checkpoint with `/wrap-up`; pull upstream `.claude/` updates with `/sync-workflow`.
 - **Decision log:** `dev/restructure/decisions.tsv`
-- **Internal vs published docs:** internal documents go under `dev/`, never `docs/` (published by the ODK MkDocs site; decisions D006–D008). Do not add links to the GitHub Pages site outside `dev/` documents until Work Stream 5 decides its role.
+- **Internal vs user docs:** internal working documents go under `dev/`, never `docs/` (built into the ODK MkDocs user documentation site; decisions D006–D008). `dev/` is public on GitHub but must not be presented as user documentation. Do not add links to the GitHub Pages site outside `dev/` documents until Work Stream 5 decides its role.
+- **Meeting transcripts and raw notes:** never commit them. Keep them outside the repository (the user points Claude to the file's location), and carry into `dev/` documents only the project-relevant information (decisions, requirements, plan items), sanitized: no personal remarks, private contact details or off-topic discussion.
 - **Git & GitHub Desktop:** Never run `git commit` or `git push`. Commits are reviewed and executed by the human in GitHub Desktop. `/wrap-up` drafts the Summary and Description.
 - **Credit Claude Code in commit messages:** every commit message Claude drafts (including `/wrap-up`'s) ends its Description with a blank line and then `Co-Authored-By: Claude Code (<model name>)`, e.g. `Co-Authored-By: Claude Code (Claude Opus 5.5)`, so the history shows Claude was involved. Do not add an email address. A formal AI-use policy (including whether to record review and testing performed) is a Work Stream 5 item.
 - **Commit style (Conventional Commits + curation types):**

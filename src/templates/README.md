@@ -17,8 +17,8 @@ Temporary (temp) GENEPIO terms pending adoption in a domain ontology. Once a ter
 | Element | Description | Target Component | Source Tab Name |
 |---|---|---|---|
 | `robot_temp_obi.tsv` | Temporary GENEPIO terms pending adoption in the [Ontology for Biomedical Investigations (OBI)](http://obi-ontology.org/). | `planned_obsolescence.ofn` | `temp_obi` |
-| `robot_temp_envo.tsv` | Temporary GENEPIO terms pending adoption in the [Environment Ontology (ENVO)](http://www.environmentontology.org/). Same lifecycle as above. | `planned_obsolescence.ofn`] | `temp_envo` |
-| `robot_temp_general.tsv` | Temporary GENEPIO terms pending adoption in other ontologies not covered by domain-specific temp templates. | `planned_obsolescence.ofn` | `temp_mint` |
+| `robot_temp_envo.tsv` | Temporary GENEPIO terms pending adoption in the [Environment Ontology (ENVO)](http://www.environmentontology.org/). Same lifecycle as above. | `planned_obsolescence.ofn` | `temp_envo` |
+| `robot_temp_general.tsv` | Temporary GENEPIO terms pending adoption in other ontologies not covered by domain-specific temp templates. | `planned_obsolescence.ofn` | `temp_general` |
 
 ### Specification templates (`robot_spec_*`)
 

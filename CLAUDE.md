@@ -61,11 +61,10 @@ robot convert -i genepio-merged.owl -o genepio.json
 - `src/ontology/genepio-edit.ofn` — Main edit file in OFN (OWL Functional Notation). This is the primary file curators modify in Protégé.
 - `src/ontology/genepio-odk.yaml` — ODK project configuration (edit format, imports, components, CI settings).
 - `src/ontology/genepio.Makefile` — **Custom make rules** (e.g., ontofox-based import fetching). Add custom build logic here.
-- `src/ontology/components/*.ofn` — Modular component files imported into the main edit file:
-  - `specification_field.ofn`, `specification_enum.ofn`, `specification_mint.ofn` — Data standard term definitions
+- `src/ontology/components/` — Modular component files (internal imports) imported into the main edit file:
   - `gazetteer.ofn`, `gaz_insdc_mapping.ofn` — Geographic/INSDC mappings
-  - `deprecation.ofn`, `hardcoded.ofn`, `temporary_mint.ofn`
-  - `specification.owl` — Generated from ROBOT templates; declared in `genepio-odk.yaml` under `components: products:` as `- filename: specification.owl`, which causes ODK to set it up as an imported OWL file in `genepio-edit.ofn` (do not edit directly)
+  - `deprecation.ofn`, `hardcoded.ofn`
+  - `specification.owl` — Generated from the ROBOT templates in `src/templates/` (`specification.tsv`, `specification_field.tsv`, `specification_enum.tsv`, `specification_mint.tsv`, `temporary_mint.tsv`; data standard term definitions and temporary terms); declared in `genepio-odk.yaml` under `components: products:` as `- filename: specification.owl`, which causes ODK to set it up as an imported OWL file in `genepio-edit.ofn` (do not edit directly)
 - `src/templates/` — ROBOT template TSV files; `specification.owl` is generated from these.
 - `src/sparql/` — SPARQL queries used for validation (`*-violation.sparql`) and reporting (`edges.sparql`, `synonyms.sparql`, etc.).
 
@@ -114,10 +113,11 @@ Adopted from [agentic-dev-kit](https://github.com/cmrn-rhi/agentic-dev-kit) (ins
 - **Design docs & plans:** `dev/superpowers/specs/` and `dev/superpowers/plans/`, using superpowers' dated file names.
 - **Session commands:** Start sessions in Plan mode with `/warm-up`; end or checkpoint with `/wrap-up`; pull upstream `.claude/` updates with `/sync-workflow`.
 - **Decision log:** `dev/restructure/decisions.tsv`
-- **Internal vs user docs:** internal working documents go under `dev/`, never `docs/` (built into the ODK MkDocs user documentation site; decisions D006–D008). `dev/` is public on GitHub but must not be presented as user documentation. Do not add links to the GitHub Pages site outside `dev/` documents until Work Stream 5 decides its role.
+- **Internal vs user docs:** internal working documents go under `dev/`, never `docs/` (built into the ODK MkDocs user documentation site; decisions D006–D008). `dev/` is public on GitHub but must not be presented as user documentation. Do not add links to the GitHub Pages site outside `dev/` documents until Work Stream 7 (foundation review) decides its role.
+- **Reserved terms:** "slot" means only a LinkML schema slot (specification work); an entry in `genepio-odk.yaml` is a "component entry" or an "external import entry". Always qualify "import": an **external import** is an imported external ontology module (`src/ontology/imports/`, `*_import.owl`, managed through OntoFox or ODK); an **internal import** is a GENEPIO component (`src/ontology/components/`, often built from `src/templates/`) imported into `genepio-edit.ofn` (D020, proposed).
 - **Meeting transcripts and raw notes:** never commit them. Keep them outside the repository (the user points Claude to the file's location), and carry into `dev/` documents only the project-relevant information (decisions, requirements, plan items), sanitized: no personal remarks, private contact details or off-topic discussion.
 - **Git & GitHub Desktop:** Never run `git commit` or `git push`. Commits are reviewed and executed by the human in GitHub Desktop. `/wrap-up` drafts the Summary and Description.
-- **Credit Claude Code in commit messages:** every commit message Claude drafts (including `/wrap-up`'s) ends its Description with a blank line and then `Co-Authored-By: Claude Code (<model name>)`, e.g. `Co-Authored-By: Claude Code (Claude Opus 5.5)`, so the history shows Claude was involved. Do not add an email address. A formal AI-use policy (including whether to record review and testing performed) is a Work Stream 5 item.
+- **Credit Claude Code in commit messages:** every commit message Claude drafts (including `/wrap-up`'s) ends its Description with a blank line and then `Co-Authored-By: Claude Code (<model name>)`, e.g. `Co-Authored-By: Claude Code (Claude Opus 5.5)`, so the history shows Claude was involved. Do not add an email address. A formal AI-use policy (including whether to record review and testing performed) is a Work Stream 7 (foundation review) item.
 - **Commit style (Conventional Commits + curation types):**
   - Format: `<type>(<scope>): <imperative summary>` (target ≤ 50 chars, max 72). `(<scope>)` is optional; omit unless a module name helps.
   - Allowed types:

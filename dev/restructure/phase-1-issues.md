@@ -18,14 +18,15 @@ P1  Phase 1 overarching issue  [#139, or a new issue that links it]
 │   └── 1d  Archive the old curation workbook  (blocked by 1b, 3a, 5a)
 ├── Work Stream 2 - Orphaned and stale files
 │   ├── 2a  Review `term_mapping.owl` and its SSSOM conversion  (#142)
-│   └── 2b  Orphaned and stale files  (check: X1; #144)
+│   └── 2b  Orphaned and stale files  (blocked by 4d; check: X1; #144; genepio:SNAP-002)
 ├── Work Stream 3 - SSSOM component
 │   ├── 3a  SSSOM component  (blocked by 1a; check: X1; #103, #126)
 │   └── 3b  Migrate `term_mapping.owl` content into the SSSOM component  (blocked by 2a, 3a; check: X1; #142)
 ├── Work Stream 4 - External import management
 │   ├── 4a  Split ENVO and MONDO out of the general external import  (check: X1)
 │   ├── 4b  Add the NCBO external import  (blocked by 4a; check: X1)
-│   └── 4c  Document OntoFox-managed vs ODK-managed external imports
+│   ├── 4c  Document OntoFox-managed vs ODK-managed external imports
+│   └── 4d  Make the imports PURL serve current external imports  (genepio:SNAP-002)
 ├── Work Stream 5 - Geographical component setup
 │   └── 5a  Geographical component  (blocked by 1a; check: X1)
 ├── Work Stream 6 - Information resources
@@ -36,7 +37,7 @@ P1  Phase 1 overarching issue  [#139, or a new issue that links it]
     └── 7a  Foundation review  (blocked by 1d, 4c, 6c)
 ```
 
-How to read it: `P1` is the parent of every issue; work streams are groupings, not issues. "Blocked by" names issues that must be done first. "check: X1" means the issue's last task is the Published Content Preservation Check, so it cannot merge until `X1` exists and passes. `#n` are existing GitHub issues linked into that issue.
+How to read it: `P1` is the parent of every issue; work streams are groupings, not issues. "Blocked by" names issues that must be done first. "check: X1" means the issue's last task is the Published Content Preservation Check, so it cannot merge until `X1` exists and passes. `#n` are existing GitHub issues linked into that issue, and `genepio:SNAP-n` are Evidence Snapshots in `dev/evidence-snapshots/` with the background.
 
 How to use the list:
 
@@ -150,11 +151,11 @@ An SSSOM conversion of `term_mapping.owl` already exists in the shared curation 
 
 ### 2b - Orphaned and stale files
 
-**Blocked by:** none  
+**Blocked by:** `4d`  
 **Existing issues:** #144  
 **Branch:** `{user}-restructure-ws2-orphans`
 
-The OBO PURL `/obo/genepio/imports/` redirects to the repository-root `imports/` folder on `master`, so nothing there is moved or deleted before the PURL check.
+The OBO PURL `/obo/genepio/imports/` redirects to the repository-root `imports/` folder on `master`, so nothing there is moved or deleted before the PURL check. Only the root `imports/` task has to wait for `4d` (see `genepio:SNAP-002`); the other tasks can start earlier, for example as a sub-issue.
 
 - [ ] Review `mapping_import.owl` - determine: integrate, archive, or delete
 - [ ] Review `model_import.owl` - determine: integrate, archive, or delete (the repository-root `imports/` copy differs)
@@ -232,6 +233,20 @@ Counts from the earlier plan (212 ENVO, 47 MONDO entries) are approximate: a rec
 From the GenEpiO wiki instructions; the conversion itself is phase 3 (D018).
 
 - [ ] Document why each external import is OntoFox-managed or ODK-managed, from the GenEpiO wiki
+
+### 4d - Make the imports PURL serve current external imports
+
+**Blocked by:** none  
+**Existing issues:** none  
+**Branch:** `{user}-restructure-ws4-external-imports`
+
+Found during planning and recorded in `genepio:SNAP-002` (`dev/evidence-snapshots/2026-12-22-imports-purl-serves-stale-root-copies.md`): `genepio-edit.ofn` declares its five external imports by `/obo/genepio/imports/` PURLs, which the catalog maps to `src/ontology/imports/` during the build, but the OBO PURL redirect serves the repository-root `imports/` copies, last changed 2021-2023. Read the snapshot first. `2b` waits for this issue before changing the root `imports/` folder.
+
+- [ ] Read `genepio:SNAP-002` (`dev/evidence-snapshots/2026-12-22-imports-purl-serves-stale-root-copies.md`) for the full picture: what the PURL serves, the five stale copies, and the proposed check
+- [ ] Decide what `/obo/genepio/imports/` should serve (the build's copies, release copies, or a redirect change requested upstream) and log it in `decisions.tsv`
+- [ ] Bring the repository-root `imports/` copies of the five declared external imports in line with that decision
+- [ ] Add a CI check that each declared external import's PURL target matches its catalog target
+- [ ] Update `genepio:SNAP-002` (status, Status note and "After") once this is done
 
 ---
 

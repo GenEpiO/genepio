@@ -114,6 +114,15 @@
 
 - [ ] Document why each external import is OntoFox-managed or ODK-managed, from the GenEpiO wiki
 
+
+### 4d - Make the imports PURL serve current external imports
+
+- [ ] Read `genepio:SNAP-002` (`dev/evidence-snapshots/2026-12-22-imports-purl-serves-stale-root-copies.md`) for the full picture: what the PURL serves, the five stale copies, and the proposed check
+- [ ] Decide what `/obo/genepio/imports/` should serve (the build's copies, release copies, or a redirect change requested upstream) and log it in `decisions.tsv`
+- [ ] Bring the repository-root `imports/` copies of the five declared external imports in line with that decision
+- [ ] Add a CI check that each declared external import's PURL target matches its catalog target
+- [ ] Update `genepio:SNAP-002` (status, Status note and "After") once this is done
+
 ---
 
 ## Work Stream 5 - Geographical component setup

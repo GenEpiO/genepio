@@ -24,6 +24,8 @@ Get the templates + components pipeline operational end to end (D012), without l
 
 Cross-cutting: the Published Content Preservation Check, built before the first merge of Work Streams 1–5.
 
+Found during planning: the `/obo/genepio/imports/` PURL serves older copies of the external imports than the build uses (`genepio:SNAP-002`); Work Stream 4 resolves it in issue `4d`, and Work Stream 2's clean-up of the root `imports/` folder waits for it.
+
 ## Phase 2 - Protocols: curation protocols defined from real use
 
 Curate with the new structure, record what does not work or what we don't like, and define the protocols from real use. These protocols have changed a lot, so this is the first time they are clearly defined for the new structure.
